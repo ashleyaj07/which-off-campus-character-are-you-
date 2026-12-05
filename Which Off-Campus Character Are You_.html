@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Which Off-Campus Character Are You?</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eaf3fb;--surface:#fff;--ink:#0b1f3a;--muted:#4a6280;--accent:#1f5fae;--ice:#bfdcf5;--line:#c9dcee;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#081428;--surface:#0f2244;--ink:#eaf3fb;--muted:#9db7d6;--accent:#8fc4f2;--ice:#1b3a6b;--line:#23467c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#081428;--surface:#0f2244;--ink:#eaf3fb;--muted:#9db7d6;--accent:#8fc4f2;--ice:#1b3a6b;--line:#23467c;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',system-ui,sans-serif;min-height:100vh;display:flex;justify-content:center;padding:20px 16px}
+main{width:100%;max-width:560px}
+h1,h2,.big{font-family:'Bebas Neue',Impact,sans-serif;letter-spacing:.04em;font-weight:400;margin:0}
+.eyebrow{color:var(--accent);font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px 22px}
+h1{font-size:clamp(44px,12vw,64px);line-height:.95;margin:8px 0 14px}
+p{line-height:1.55;color:var(--muted);margin:0 0 20px}
+button{font:inherit;cursor:pointer}
+.btn{background:var(--ink);color:var(--bg);border:0;border-radius:12px;padding:14px 22px;font-weight:700;font-size:16px}
+.btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.opt{display:block;width:100%;text-align:left;background:var(--bg);color:var(--ink);border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px;font-size:16px;line-height:1.4}
+.opt:hover,.opt:focus-visible{border-color:var(--accent);outline:none}
+.bar{height:6px;background:var(--ice);border-radius:99px;margin-bottom:20px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);transition:width .25s}
+h2{font-size:30px;line-height:1.1;margin:6px 0 18px}
+.mono{width:84px;height:84px;border-radius:50%;background:var(--ink);color:var(--bg);display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',Impact,sans-serif;font-size:52px;margin-bottom:14px;border:4px solid var(--ice)}
+.big{font-size:clamp(46px,13vw,68px);line-height:.95}
+.title{color:var(--accent);font-weight:700;margin:6px 0 14px}
+.mix{margin:20px 0 4px}.row{display:flex;align-items:center;gap:10px;font-size:13px;margin-bottom:7px;color:var(--muted)}
+.row b{width:62px;color:var(--ink)}.row .t{flex:1;height:8px;background:var(--ice);border-radius:99px;overflow:hidden}.row .t i{display:block;height:100%;background:var(--accent)}
+.row span{width:36px;text-align:right}
+.tag{font-size:12px;color:var(--muted);text-align:center;margin-top:14px;letter-spacing:.06em}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;justify-content:center}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<main>
+<section id="start" class="card">
+  <div class="eyebrow">Off-Campus Reader Quiz</div>
+  <h1>Which Off-Campus character are you?</h1>
+  <p>Ten questions. Six Briar University players. One result you’ll probably screenshot. Answer with your gut, not the guy you wish you were.</p>
+  <button class="btn" id="go">Start the quiz</button>
+</section>
+
+<section id="quiz" class="card hidden">
+  <div class="bar"><i id="prog"></i></div>
+  <div class="eyebrow" id="count"></div>
+  <h2 id="q"></h2>
+  <div id="opts"></div>
+</section>
+
+<section id="result" class="card hidden">
+  <div class="eyebrow">You got</div>
+  <div class="mono" id="rm"></div>
+  <div class="big" id="rn"></div>
+  <div class="title" id="rt"></div>
+  <p id="rd" style="color:var(--ink)"></p>
+  <div class="mix" id="mix"></div>
+  <div class="tag">SCREENSHOT THIS CARD · TAG YOUR RESULT</div>
+</section>
+<div class="acts hidden" id="acts"><button class="btn alt" id="again">Retake</button></div>
+</main>
+
+<script>
+const C={
+G:{n:"Garrett",t:"The Captain",d:"Driven, disciplined and loyal to a fault. You set the goal, make the plan and hold yourself to a standard nobody else could match. The pressure you carry is real, and the people who love you want you to let it go once in a while."},
+H:{n:"Hannah",t:"The Quiet Creator",d:"Guarded, talented and observant. You keep your best work close and your trust closer, but when you let someone in, you notice everything. You’re worth the wait, and you know it."},
+L:{n:"Logan",t:"The Ride-or-Die",d:"Sarcastic on the surface, endlessly loyal underneath. You’re the first one out the door when a friend needs you, and you’ll joke your way around any feeling you don’t want to name."},
+D:{n:"Dean",t:"The Charmer",d:"Magnetic, confident and a little too good at talking your way through things. The cocky act is half performance. Underneath, you’re softer than you let anyone see."},
+A:{n:"Allie",t:"The Sharp Tongue",d:"Witty, independent and not here for nonsense. You tease the people you like, give advice that stings because it’s true, and show up with food when it counts."},
+T:{n:"Tucker",t:"The Chill One",d:"Easygoing, funny and the glue of the group. You keep the peace, keep the snacks coming and trust that things will work out. Sometimes you should say the thing out loud."}
+};
+const Q=[
+["It’s Friday night. Where are you?",[["Up early tomorrow, so a quiet night in with a plan for the week","G"],["In a corner with headphones, working on something only I get to hear","H"],["The party, holding court and making everyone laugh","D"],["On the couch with friends, snacks and zero plans","T"]]],
+["Your friends would say you’re the one who…",[["Always has their back, no questions asked","L"],["Gives brutally honest advice with a joke attached","A"],["Never lets them quit","G"],["Somehow charms their way out of any situation","D"]]],
+["Pick your ideal reading spot.",[["A campus library carrel with a color-coded to-do list nearby","H"],["Sprawled on the living room couch while chaos happens around me","L"],["Anywhere with a good playlist and a blanket","T"],["A café table where I can people-watch between chapters","A"]]],
+["How do you handle a cliffhanger?",[["Flip straight to the next book and start it immediately","G"],["Text my friends in all caps","D"],["Take a deep breath, close the book and pretend I’m fine","H"],["Shrug and say it’ll work out, then think about it for three days","T"]]],
+["Your love language is…",[["Showing up, every time","L"],["Teasing you until you realize I like you","A"],["Grand gestures I’ll pretend were no big deal","D"],["Quietly learning everything that matters to you","H"]]],
+["What’s your biggest weakness?",[["I take everything too seriously and put too much pressure on myself","G"],["I joke so I don’t have to talk about feelings","L"],["I’m guarded until I’m sure I can trust someone","H"],["I avoid conflict and hope it fixes itself","T"]]],
+["A friend needs help at 2 a.m. You…",[["Am already putting on shoes","L"],["Show up with food and a no-nonsense pep talk","A"],["Stay on the phone as long as it takes","H"],["Make a plan with steps and a deadline","G"]]],
+["Your dream career vibe?",[["Something with a clear goal I can work toward relentlessly","G"],["Something creative where I get to make something of my own","H"],["Something social where charisma is a job skill","D"],["Something flexible where I can figure it out as I go","T"]]],
+["Someone says something rude about your friend. You…",[["Handle it with a sarcastic one-liner that lands perfectly","A"],["Step in immediately, protective mode on","L"],["Go cold and calm, because I never forget it","G"],["Defuse it with a joke and a drink","T"]]],
+["Pick a motto.",[["Fake it till you make it, then own it.","D"],["Don’t make it weird, make it count.","A"],["Ride or die, always.","L"],["Work hard, then work harder.","GH"]]]
+];
+const $=id=>document.getElementById(id);
+let i=0,score,q4;
+function show(id){["start","quiz","result"].forEach(s=>$(s).classList.toggle("hidden",s!==id));$("acts").classList.toggle("hidden",id!=="result");window.scrollTo(0,0)}
+function reset(){i=0;score={G:0,H:0,L:0,D:0,A:0,T:0};q4=null}
+function render(){
+  const [t,o]=Q[i];
+  $("count").textContent="Question "+(i+1)+" of "+Q.length;
+  $("prog").style.width=(i/Q.length*100)+"%";
+  $("q").textContent=t;
+  $("opts").innerHTML="";
+  o.forEach(([txt,tags])=>{
+    const b=document.createElement("button");b.className="opt";b.textContent=txt;
+    b.onclick=()=>pick(tags);$("opts").appendChild(b);
+  });
+}
+function pick(tags){
+  [...tags].forEach(k=>score[k]++);
+  if(i===3)q4=tags;
+  i++;
+  i<Q.length?render():finish();
+}
+function finish(){
+  const max=Math.max(...Object.values(score));
+  let top=Object.keys(score).filter(k=>score[k]===max);
+  const win=top.length>1?(top.includes(q4)?q4:top[0]):top[0];
+  const c=C[win];
+  $("rm").textContent=c.n[0];$("rn").textContent=c.n;$("rt").textContent=c.t;$("rd").textContent=c.d;
+  const tot=Object.values(score).reduce((a,b)=>a+b,0);
+  $("mix").innerHTML=Object.keys(C).sort((a,b)=>score[b]-score[a]).map(k=>{
+    const p=Math.round(score[k]/tot*100);
+    return '<div class="row"><b>'+C[k].n+'</b><div class="t"><i style="width:'+p+'%"></i></div><span>'+p+'%</span></div>';
+  }).join("");
+  show("result");
+}
+$("go").onclick=()=>{reset();render();show("quiz")};
+$("again").onclick=()=>{reset();render();show("quiz")};
+reset();
+</script>
+</body>
+</html>
